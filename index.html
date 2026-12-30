@@ -2,6 +2,7 @@
 <!-- saved from url=(0029)http://stat.cmu.edu/~tmanole/ -->
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title> Tudor Manole</title>
 
 <style type="text/css">
@@ -66,15 +67,47 @@ img {
 }
 
 
+/* On phones, put the photo between the name and affiliation. */
+#profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1em 0 0.5em;
+  text-align: center;
+}
+#col1 {
+  display: contents;
+}
+#col1 h1, #col1 p, #col2 p {
+  margin: 0;
+}
+#col2 {
+  grid-row: 2;
+}
+#col2 img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+  filter: url(#portrait-light);
+}
+
 @media screen and (min-width: 700px){
-  #col1 {
-    float: left;
-    width: 68%;
+  #profile {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: center;
+    padding: 12px clamp(0px, 100vw - 700px, 25px) 4px 0;
+    text-align: left;
   }
-  
+  #col1 {
+    display: block;
+  }
+  #col1 p {
+    margin-top: 50px;
+  }
   #col2 {
-    float: right;
-    width: 30%;
+    grid-column: 2;
+    grid-row: 1;
   }
 img {
   max-width: 90%;
@@ -116,23 +149,38 @@ hr {
 <div id="main">
 
 <div class="fluid-row" id="header">
+<!-- Brighten only the displayed portrait. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
+     aria-hidden="true" focusable="false" style="position: absolute">
+  <defs>
+    <filter id="portrait-light" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent="0.82" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent="0.82" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent="0.82" offset="0"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 </div>
 
 <div class="row" id="top_row">
-<div id="col2"><p><img src="./manole.jpg" align="right" hspace="25"></p></div><!--style="width: 25.90%;"-->
+<div id="profile">
+<div id="col2"><p><img src="./portrait-576.jpg"
+  width="320" height="288" alt="Tudor Manole"></p></div>
 
 <div id="col1" class="section level1">
 <h1 class="title toc-ignore">Tudor Manole</h1>
 
-<p class="indent" style="margin-top:50px">
+<p class="indent">
 Assistant Professor <br />
 Department of Statistics<br />
 Stanford University<br />
 <i>Office:</i> Sequoia Hall, 140  <br />
-<i>Email:</i> tmanole [at] stanford [dot] edu
-
+<i>Email:</i> <a href="mailto:tmanole@stanford.edu">tmanole@stanford.edu</a>
 </p>
 
+</div>
 </div>
 
 <div class="row">
